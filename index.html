@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 17th Birthday, Nikita 💖</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@400;500;600;700&family=Parisienne&family=Quicksand:wght@300;400;500;600;700&family=Caveat:wght@400;500;600;700&family=Sacramento&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink1:#ffd6e8;
+    --pink2:#ffb6d5;
+    --rose:#ff7eb3;
+    --deep:#e05a8a;
+    --lav:#e5c6ff;
+    --cream:#fff5f8;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Quicksand',sans-serif;
+    color:#7a3b57;
+    overflow-x:hidden;
+    background:linear-gradient(-45deg,#ffe3ef,#ffd6e8,#f6d6ff,#ffe6f2,#ffd9ec);
+    background-size:400% 400%;
+    animation:bgshift 22s ease infinite;
+  }
+  @keyframes bgshift{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+  }
+  .script{font-family:'Great Vibes',cursive;}
+  .dancing{font-family:'Dancing Script',cursive;}
+  .paris{font-family:'Parisienne',cursive;}
+  .caveat{font-family:'Caveat',cursive;}
+  .sacra{font-family:'Sacramento',cursive;}
+
+  .page{
+    min-height:100vh;
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:70px 22px;
+    position:relative;
+    scroll-snap-align:start;
+  }
+  .card{
+    background:rgba(255,255,255,0.55);
+    backdrop-filter:blur(9px);
+    border-radius:32px;
+    border:2px dashed rgba(224,90,138,0.4);
+    box-shadow:0 20px 50px rgba(224,90,138,0.25);
+    padding:40px 28px;
+    max-width:640px;
+    width:100%;
+    animation:floatUp 1s ease both;
+  }
+  @keyframes floatUp{
+    from{opacity:0;transform:translateY(40px) scale(.96);}
+    to{opacity:1;transform:translateY(0) scale(1);}
+  }
+  .reveal{opacity:0;transform:translateY(50px);transition:all 1s cubic-bezier(.2,.8,.2,1);}
+  .reveal.show{opacity:1;transform:translateY(0);}
+
+  /* floating hearts */
+  .heart-bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+  .fheart{position:absolute;bottom:-40px;font-size:22px;opacity:.55;animation:rise linear infinite;}
+  @keyframes rise{
+    0%{transform:translateY(0) rotate(0);opacity:0;}
+    10%{opacity:.7;}
+    90%{opacity:.6;}
+    100%{transform:translateY(-115vh) rotate(360deg);opacity:0;}
+  }
+
+  /* nav dots */
+  .dots{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:9px;}
+  .dot{width:11px;height:11px;border-radius:50%;background:rgba(224,90,138,.35);cursor:pointer;transition:.3s;border:none;}
+  .dot:hover,.dot.active{background:var(--deep);transform:scale(1.4);}
+
+  h1,h2,h3{margin:0;}
+
+  .glow{text-shadow:0 0 18px rgba(255,126,179,.6);}
+
+  .btn{
+    background:linear-gradient(135deg,var(--rose),var(--deep));
+    color:#fff;border:none;padding:12px 30px;border-radius:40px;
+    font-family:'Quicksand';font-weight:600;font-size:1rem;cursor:pointer;
+    box-shadow:0 8px 20px rgba(224,90,138,.4);transition:.3s;
+  }
+  .btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 12px 28px rgba(224,90,138,.55);}
+
+  /* gift box */
+  .gift{cursor:pointer;transition:.3s;user-select:none;}
+  .gift:hover{transform:scale(1.08) rotate(-3deg);}
+  .surprise{max-height:0;overflow:hidden;transition:max-height .8s ease,opacity .6s;opacity:0;}
+  .surprise.open{max-height:400px;opacity:1;margin-top:18px;}
+
+  /* flip card */
+  .flip{perspective:1000px;cursor:pointer;}
+  .flip-inner{position:relative;width:100%;height:100%;transition:transform .8s;transform-style:preserve-3d;}
+  .flip.flipped .flip-inner{transform:rotateY(180deg);}
+  .flip-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;display:flex;align-items:center;justify-content:center;padding:16px;text-align:center;}
+  .flip-back{transform:rotateY(180deg);}
+
+  /* photo frame placeholder */
+  .frame{
+    width:230px;height:280px;background:#fff;padding:14px 14px 46px 14px;
+    border-radius:6px;box-shadow:0 14px 40px rgba(122,59,87,.3);
+    transform:rotate(-4deg);position:relative;transition:.4s;
+  }
+  .frame:hover{transform:rotate(0) scale(1.03);}
+  .frame .inner{width:100%;height:100%;border-radius:4px;
+    background:linear-gradient(135deg,#ffd6e8,#f6d6ff);
+    display:flex;align-items:center;justify-content:center;color:#e05a8a;font-size:.9rem;text-align:center;padding:10px;}
+  .frame .cap{position:absolute;bottom:12px;left:0;right:0;text-align:center;}
+
+  .cake{width:150px;height:150px;margin:0 auto;}
+  .candle-flame{transform-origin:center;animation:flick .4s ease-in-out infinite alternate;}
+  @keyframes flick{from{transform:scale(1) translateY(0);opacity:.9}to{transform:scale(1.15) translateY(-2px);opacity:1}}
+
+  .balloon{animation:sway 4s ease-in-out infinite;transform-origin:bottom center;}
+  @keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+
+  .marquee{white-space:nowrap;overflow:hidden;}
+  .marquee span{display:inline-block;animation:scrollx 18s linear infinite;}
+  @keyframes scrollx{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  .scratch-wrap{position:relative;width:280px;height:150px;margin:0 auto;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(224,90,138,.3);}
+  #scratch{position:absolute;inset:0;cursor:grab;touch-action:none;}
+  .scratch-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;background:linear-gradient(135deg,#fff5f8,#ffe6f2);text-align:center;padding:12px;}
+
+  a.softlink{color:var(--deep);text-decoration:underline dotted;}
+
+  .divider{font-size:1.4rem;color:var(--rose);margin:14px 0;}
+
+  ::-webkit-scrollbar{width:9px;}
+  ::-webkit-scrollbar-thumb{background:var(--rose);border-radius:10px;}
+  ::-webkit-scrollbar-track{background:#ffe6f2;}
+
+  .num{font-family:'Great Vibes',cursive;font-size:5rem;line-height:1;color:var(--deep);text-shadow:0 4px 12px rgba(224,90,138,.35);}
+</style>
+</head>
+<body>
+
+<div class="heart-bg" id="hearts"></div>
+
+<!-- nav dots -->
+<div class="dots" id="dots"></div>
+
+<!-- confetti canvas -->
+<canvas id="confetti" style="position:fixed;inset:0;pointer-events:none;z-index:40;"></canvas>
+
+<!-- ============ PAGES ============ -->
+
+<!-- 1 Welcome -->
+<section class="page" id="p1">
+  <div class="card reveal">
+    <p class="dancing" style="font-size:1.3rem;color:var(--deep)">A little something made just for you...</p>
+    <h1 class="script glow" style="font-size:clamp(3rem,11vw,6rem);color:var(--deep)">Happy Birthday</h1>
+    <h2 class="paris" style="font-size:clamp(2.5rem,10vw,5rem);color:var(--rose)">Nikita</h2>
+    <p class="caveat" style="font-size:1.6rem;margin-top:8px">You're turning 17 today 🎂</p>
+    <div class="divider">❀ ❁ ❀</div>
+    <p class="caveat" style="font-size:1.4rem">Made with all my love, by Anish 💗</p>
+    <button class="btn" style="margin-top:18px" onclick="document.getElementById('p2').scrollIntoView()">Open your surprise ✨</button>
+  </div>
+</section>
+
+<!-- 2 Balloons -->
+<section class="page" id="p2">
+  <div class="card reveal">
+    <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap">
+      <svg class="balloon" width="70" height="110" style="animation-delay:.1s"><ellipse cx="35" cy="40" rx="30" ry="38" fill="#ff7eb3"/><path d="M35 78 L30 88 L40 88 Z" fill="#ff7eb3"/><line x1="35" y1="88" x2="35" y2="110" stroke="#e05a8a"/></svg>
+      <svg class="balloon" width="70" height="110" style="animation-delay:.5s"><ellipse cx="35" cy="40" rx="30" ry="38" fill="#e5c6ff"/><path d="M35 78 L30 88 L40 88 Z" fill="#e5c6ff"/><line x1="35" y1="88" x2="35" y2="110" stroke="#b57edc"/></svg>
+      <svg class="balloon" width="70" height="110" style="animation-delay:.9s"><ellipse cx="35" cy="40" rx="30" ry="38" fill="#ffb6d5"/><path d="M35 78 L30 88 L40 88 Z" fill="#ffb6d5"/><line x1="35" y1="88" x2="35" y2="110" stroke="#e05a8a"/></svg>
+    </div>
+    <h2 class="script" style="font-size:3rem;color:var(--deep);margin-top:10px">To My Favourite Person</h2>
+    <p class="caveat" style="font-size:1.5rem">Let these balloons carry all my wishes up to you, my love. 🎈</p>
+  </div>
+</section>
+
+<!-- 3 Main Message -->
+<section class="page" id="p3">
+  <div class="card reveal" style="border-style:solid;border-width:3px;border-color:var(--rose)">
+    <h2 class="script" style="font-size:2.8rem;color:var(--deep)">A Message From My Heart</h2>
+    <div class="divider">♡ ♡ ♡</div>
+    <p class="caveat" style="font-size:1.8rem;line-height:1.5;color:#7a3b57">
+      My lovely Nikita, I love you so much! Happy Birthday! May you always keep smiling, stay happy and healthy, and have a wonderful birthday celebration. Stay with me always — I love you, baby. 💖
+    </p>
+    <p class="paris" style="font-size:2rem;margin-top:16px;color:var(--rose)">— Forever yours, Anish</p>
+  </div>
+</section>
+
+<!-- 4 Photo frame -->
+<section class="page" id="p4">
+  <div class="card reveal">
+    <h2 class="dancing" style="font-size:2.4rem;color:var(--deep)">My Favourite View 📸</h2>
+    <div style="display:flex;justify-content:center;margin:22px 0">
+      <div class="frame">
+        <div class="inner">💕<br>Your beautiful<br>photo goes here<br>💕</div>
+        <div class="cap dancing" style="font-size:1.2rem;color:#7a3b57">my sweet Nikita</div>
+      </div>
+    </div>
+    <p class="caveat" style="font-size:1.4rem">Every time I see your smile, my whole world lights up.</p>
+  </div>
+</section>
+
+<!-- 5 Cake - blow candles -->
+<section class="page" id="p5">
+  <div class="card reveal">
+    <h2 class="script" style="font-size:2.6rem;color:var(--deep)">Make a Wish 🎂</h2>
+    <svg class="cake" viewBox="0 0 120 120">
+      <rect x="20" y="60" width="80" height="40" rx="8" fill="#ff9ec4"/>
+      <rect x="20" y="60" width="80" height="14" rx="7" fill="#fff0f6"/>
+      <path d="M20 74 q10 8 20 0 t20 0 t20 0 t20 0 v6 h-80 z" fill="#ffd6e8"/>
+      <rect x="57" y="40" width="6" height="22" fill="#e5c6ff"/>
+      <g id="flame"><ellipse class="candle-flame" cx="60" cy="34" rx="5" ry="9" fill="#ffcf6b"/><ellipse class="candle-flame" cx="60" cy="36" rx="2.5" ry="5" fill="#ff8a3d"/></g>
+    </svg>
+    <p class="caveat" style="font-size:1.4rem" id="wishTxt">Tap the candle to blow it out & make your wish!</p>
+    <button class="btn" style="margin-top:12px" onclick="blowCandle()">Blow the candle 🕯️</button>
+  </div>
+</section>
+
+<!-- 6 Gift boxes surprises -->
+<section class="page" id="p6">
+  <div class="card reveal">
+    <h2 class="dancing" style="font-size:2.4rem;color:var(--deep)">Little Surprise Gifts 🎁</h2>
+    <p class="caveat" style="font-size:1.3rem">Tap each box to open a sweet surprise!</p>
+    <div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:16px">
+      <div>
+        <div class="gift" onclick="toggleGift(this)">🎁</div>
+        <div class="surprise"><p class="caveat" style="font-size:1.3rem">A thousand kisses, just for you 😘</p></div>
+      </div>
+      <div>
+        <div class="gift" onclick="toggleGift(this)">🎀</div>
+        <div class="surprise"><p class="caveat" style="font-size:1.3rem">You are my prettiest girl 🌸</p></div>
+      </div>
+      <div>
+        <div class="gift" onclick="toggleGift(this)">💝</div>
+        <div class="surprise"><p class="caveat" style="font-size:1.3rem">My heart belongs to you, always 💗</p></div>
+      </div>
+    </div>
+    <style>.gift{font-size:3.5rem}</style>
+  </div>
+</section>
+
+<!-- 7 Reasons I love you (flip cards) -->
+<section class="page" id="p7">
+  <div class="card reveal">
+    <h2 class="script" style="font-size:2.6rem;color:var(--deep)">Reasons I Love You</h2>
+    <p class="caveat" style="font-size:1.2rem">Flip each card 💫</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin-top:16px">
+      <div class="flip" style="height:130px" onclick="this.classList.toggle('flipped')"><div class="flip-inner">
+        <div class="flip-face" style="background:linear-gradient(135deg,#ffb6d5,#ff7eb3);color:#fff"><span class="dancing" style="font-size:1.4rem">Your Smile</span></div>
+        <div class="flip-face flip-back" style="background:#fff5f8"><span class="caveat" style="font-size:1.15rem">It melts my heart every single time 🥰</span></div>
+      </div></div>
+      <div class="flip" style="height:130px" onclick="this.classList.toggle('flipped')"><div class="flip-inner">
+        <div class="flip-face" style="background:linear-gradient(135deg,#e5c6ff,#b57edc);color:#fff"><span class="dancing" style="font-size:1.4rem">Your Heart</span></div>
+        <div class="flip-face flip-back" style="background:#fff5f8"><span class="caveat" style="font-size:1.15rem">So kind, so pure, so caring 💜</span></div>
+      </div></div>
+      <div class="flip" style="height:130px" onclick="this.classList.toggle('flipped')"><div class="flip-inner">
+        <div class="flip-face" style="background:linear-gradient(135deg,#ffcf6b,#ff9ec4);color:#fff"><span class="dancing" style="font-size:1.4rem">Your Laugh</span></div>
+        <div class="flip-face flip-back" style="background:#fff5f8"><span class="caveat" style="font-size:1.15rem">My favourite sound in the world 🎶</span></div>
+      </div></div>
+      <div class="flip" style="height:130px" onclick="this.classList.toggle('flipped')"><div class="flip-inner">
+        <div class="flip-face" style="background:linear-gradient(135deg,#ff9ec4,#e05a8a);color:#fff"><span class="dancing" style="font-size:1.4rem">Your Eyes</span></div>
+        <div class="flip-face flip-back" style="background:#fff5f8"><span class="caveat" style="font-size:1.15rem">I could get lost in them forever 👀💕</span></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 Scratch card -->
+<section class="page" id="p8">
+  <div class="card reveal">
+    <h2 class="dancing" style="font-size:2.4rem;color:var(--deep)">Scratch Your Secret Note 💌</h2>
+    <p class="caveat" style="font-size:1.2rem">Rub the pink cover with your finger/mouse!</p>
+    <div class="scratch-wrap" style="margin-top:16px">
+      <div class="scratch-msg">
+        <span class="script" style="font-size:2rem;color:var(--deep)">You + Me</span>
+        <span class="caveat" style="font-size:1.3rem">= Forever & Always 💞</span>
+      </div>
+      <canvas id="scratch" width="280" height="150"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- 9 Hand-drawn heart doodle -->
+<section class="page" id="p9">
+  <div class="card reveal">
+    <h2 class="script" style="font-size:2.6rem;color:var(--deep)">My Doodle For You</h2>
+    <svg width="220" height="200" viewBox="0 0 220 200" style="margin:10px auto;display:block">
+      <path d="M110 175 C40 120 20 70 55 45 C85 24 110 55 110 70 C110 55 135 24 165 45 C200 70 180 120 110 175 Z"
+        fill="none" stroke="#e05a8a" stroke-width="4" stroke-linecap="round" style="stroke-dasharray:600;stroke-dashoffset:600;animation:draw 3s ease forwards"/>
+      <text x="110" y="105" text-anchor="middle" class="dancing" font-size="22" fill="#e05a8a">A + N</text>
+    </svg>
+    <style>@keyframes draw{to{stroke-dashoffset:0}}</style>
+    <p class="caveat" style="font-size:1.4rem">Sketched with love, straight from my heart. ✏️❤️</p>
+  </div>
+</section>
+
+<!-- 10 Marquee love -->
+<section class="page" id="p10">
+  <div class="card reveal" style="overflow:hidden">
+    <h2 class="dancing" style="font-size:2.2rem;color:var(--deep)">On Repeat In My Head</h2>
+    <div class="marquee" style="margin:18px 0"><span class="script" style="font-size:2.6rem;color:var(--rose)">I love you Nikita &nbsp; ♡ &nbsp; I love you Nikita &nbsp; ♡ &nbsp; I love you Nikita &nbsp; ♡ &nbsp;</span></div>
+    <p class="caveat" style="font-size:1.4rem">These are the only words my heart keeps saying. 💓</p>
+  </div>
+</section>
+
+<!-- 11 Promise coupons -->
+<section class="page" id="p11">
+  <div class="card reveal">
+    <h2 class="script" style="font-size:2.6rem;color:var(--deep)">Birthday Coupons 🎟️</h2>
+    <p class="caveat" style="font-size:1.2rem">Redeemable anytime, by you only 💗</p>
+    <div style="display:grid;gap:12px;margin-top:16px">
+      <div style="border:2px dashed var(--rose);border-radius:16px;padding:12px" class="caveat">🎬 One free movie night — my treat, your choice</div>
+      <div style="border:2px dashed var(--rose);border-radius:16px;padding:12px" class="caveat">🍫 Unlimited chocolate & hugs on demand</div>
+      <div style="border:2px dashed var(--rose);border-radius:16px;padding:12px" class="caveat">🌙 A long call whenever you miss me</div>
+      <div style="border:2px dashed var(--rose);border-radius:16px;padding:12px" class="caveat">💐 A surprise, exactly when you least expect it</div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 Countdown of memories -->
+<section class="page" id="p12">
+  <div class="card reveal">
+    <h2 class="dancing" style="font-size:2.4rem;color:var(--deep)">Every Moment With You 🕰️</h2>
+    <p class="caveat" style="font-size:1.5rem;line-height:1.6">
+      From our very first "hello" to today, every second with you has been my favourite chapter. 
+      Here's to countless more memories, laughter, and love. 📖💕
+    </p>
+    <div class="divider">✦ ✧ ✦</div>
+    <p class="script" style="font-size:2rem;color:var(--rose)">You & Me, always.</p>
+  </div>
+</section>
+
+<!-- 13 Star wish -->
+<section class="page" id="p13">
+  <div class="card reveal">
+    <h2 class="script" style="font-size:2.6rem;color:var(--deep)">A Wish Upon A Star ⭐</h2>
+    <div style="font-size:3rem;margin:14px 0">✨🌟✨</div>
+    <p class="caveat" style="font-size:1.5rem">
+      Tonight I wished upon the brightest star that you'll always be as happy as you make me. 
+      And I promise to spend my life making that wish come true. 🌌
+    </p>
+  </div>
+</section>
+
+<!-- 14 Cute animal wishes -->
+<section class="page" id="p14">
+  <div class="card reveal">
+    <h2 class="dancing" style="font-size:2.4rem;color:var(--deep)">Everyone Says Happy Birthday!</h2>
+    <div style="font-size:2.6rem;margin:14px 0;line-height:1.5">🐰 🐻 🐱 🐼 🦋 🐧</div>
+    <p class="caveat" style="font-size:1.4rem">Even the cutest little friends came to wish my cutie a very Happy Birthday! 🥳</p>
+  </div>
+</section>
+
+<!-- 15 If I could give you -->
+<section class="page" id="p15">
+  <div class="card reveal">
+    <h2 class="script" style="font-size:2.6rem;color:var(--deep)">If I Could Give You...</h2>
+    <p class="caveat" style="font-size:1.5rem;line-height:1.7">
+      🌷 All the flowers in the world<br>
+      ⭐ Every star in the sky<br>
+      🌈 A rainbow for every rainy day<br>
+      💗 And my whole heart, forever<br>
+      ...I still wouldn't feel it was enough for you.
+    </p>
+  </div>
+</section>
+
+<!-- 16 Cupcakes -->
+<section class="page" id="p16">
+  <div class="card reveal">
+    <h2 class="dancing" style="font-size:2.4rem;color:var(--deep)">Sweet Treats For My Sweetheart 🧁</h2>
+    <div style="font-size:3rem;margin:14px 0">🧁 🍰 🍓 🍫 🍭</div>
+    <p class="caveat" style="font-size:1.4rem">As sweet as all these treats — but not even close to how sweet you are. 😋💕</p>
+  </div>
+</section>
+
+<!-- 17 Song for you -->
+<section class="page" id="p17">
+  <div class="card reveal">
+    <h2 class="script" style="font-size:2.6rem;color:var(--deep)">A Little Birthday Song 🎵</h2>
+    <p class="caveat" style="font-size:1.5rem;line-height:1.6">
+      🎶 Happy birthday to you,<br>
+      To the girl I adore,<br>
+      Every year with you, Nikita,<br>
+      I fall in love more & more. 🎶
+    </p>
+    <div style="font-size:2rem;margin-top:10px">🎤🎶💖</div>
+  </div>
+</section>
+
+<!-- 18 Fireworks celebration -->
+<section class="page" id="p18">
+  <div class="card reveal">
+    <h2 class="dancing" style="font-size:2.4rem;color:var(--deep)">Let's Celebrate! 🎆</h2>
+    <p class="caveat" style="font-size:1.4rem">Tap the button and let the party begin!</p>
+    <div style="font-size:3rem;margin:12px 0">🎉🎊🥳🎈🎇</div>
+    <button class="btn" onclick="fireConfetti(180)">Pop the confetti! 🎉</button>
+  </div>
+</section>
+
+<!-- 19 Forever promise -->
+<section class="page" id="p19">
+  <div class="card reveal" style="border-style:solid;border-color:var(--rose)">
+    <h2 class="script" style="font-size:2.8rem;color:var(--deep)">My Promise To You</h2>
+    <div class="divider">♡</div>
+    <p class="caveat" style="font-size:1.6rem;line-height:1.6">
+      I promise to hold your hand through every high and low, to be your biggest fan, 
+      your safe place, and your forever partner. Stay with me always, baby. 
+      Happy 17th Birthday, my Nikita. 💍💗
+    </p>
+    <p class="paris" style="font-size:1.8rem;margin-top:14px;color:var(--rose)">Yours, Anish</p>
+  </div>
+</section>
+
+<!-- 20 Final -->
+<section class="page" id="p20">
+  <div class="card reveal">
+    <h2 class="script glow" style="font-size:clamp(2.5rem,10vw,4.5rem);color:var(--deep)">Happy Birthday</h2>
+    <h2 class="paris" style="font-size:clamp(2rem,9vw,3.5rem);color:var(--rose)">Nikita 💖</h2>
+    <p class="caveat" style="font-size:1.6rem;margin-top:10px">Thank you for being mine.</p>
+    <p class="caveat" style="font-size:1.6rem">I love you today, tomorrow, and always. 💕</p>
+    <div style="font-size:2.4rem;margin-top:14px">🎂🎈💐🎁💗</div>
+    <p class="dancing" style="font-size:1.6rem;margin-top:14px;color:var(--deep)">— With all my heart, Anish</p>
+    <button class="btn" style="margin-top:18px" onclick="document.getElementById('p1').scrollIntoView();fireConfetti(120)">Read it again 🔁</button>
+  </div>
+</section>
+
+<!-- 21 bonus -->
+<section class="page" id="p21">
+  <div class="card reveal">
+    <p class="script" style="font-size:2.4rem;color:var(--deep)">P.S.</p>
+    <p class="caveat" style="font-size:1.6rem">No matter how many pages I write, I could never fully capture how much you mean to me. You are my everything. 💞</p>
+    <div style="font-size:2rem;margin-top:12px">∞ ❤️ ∞</div>
+  </div>
+</section>
+
+<script>
+/* floating hearts */
+const hearts=document.getElementById('hearts');
+const emojis=['💗','💖','💕','🌸','💞','🌷','💓','✨'];
+for(let i=0;i<26;i++){
+  const s=document.createElement('span');
+  s.className='fheart';
+  s.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+  s.style.left=Math.random()*100+'%';
+  s.style.fontSize=(14+Math.random()*22)+'px';
+  s.style.animationDuration=(8+Math.random()*12)+'s';
+  s.style.animationDelay=(Math.random()*12)+'s';
+  hearts.appendChild(s);
+}
+
+/* reveal on scroll */
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show');});
+},{threshold:.2});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* nav dots */
+const pages=document.querySelectorAll('.page');
+const dotsWrap=document.getElementById('dots');
+pages.forEach((p,i)=>{
+  const b=document.createElement('button');
+  b.className='dot';
+  b.onclick=()=>p.scrollIntoView({behavior:'smooth'});
+  dotsWrap.appendChild(b);
+});
+const dots=document.querySelectorAll('.dot');
+const io2=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const idx=[...pages].indexOf(e.target);
+      dots.forEach(d=>d.classList.remove('active'));
+      if(dots[idx])dots[idx].classList.add('active');
+    }
+  });
+},{threshold:.5});
+pages.forEach(p=>io2.observe(p));
+
+/* gift toggle */
+function toggleGift(el){
+  el.nextElementSibling.classList.toggle('open');
+  el.textContent = el.nextElementSibling.classList.contains('open') ? '💖' : el.textContent;
+  fireConfetti(30);
+}
+
+/* blow candle */
+function blowCandle(){
+  const f=document.getElementById('flame');
+  f.style.transition='opacity .6s';
+  f.style.opacity='0';
+  document.getElementById('wishTxt').textContent='Yay! Your wish is on its way 🌠 I hope it comes true, my love!';
+  fireConfetti(90);
+}
+
+/* scratch card */
+const sc=document.getElementById('scratch');
+const ctx=sc.getContext('2d');
+const g=ctx.createLinearGradient(0,0,280,150);
+g.addColorStop(0,'#ff7eb3');g.addColorStop(1,'#e5c6ff');
+ctx.fillStyle=g;ctx.fillRect(0,0,280,150);
+ctx.fillStyle='rgba(255,255,255,.85)';ctx.font='20px Dancing Script';ctx.textAlign='center';
+ctx.fillText('Scratch here 💗',140,80);
+let scratching=false;
+function pos(e){const r=sc.getBoundingClientRect();const t=e.touches?e.touches[0]:e;return{x:t.clientX-r.left,y:t.clientY-r.top};}
+function scratch(e){
+  if(!scratching)return;
+  const p=pos(e);
+  ctx.globalCompositeOperation='destination-out';
+  ctx.beginPath();ctx.arc(p.x,p.y,20,0,Math.PI*2);ctx.fill();
+}
+sc.addEventListener('mousedown',()=>scratching=true);
+sc.addEventListener('mouseup',()=>scratching=false);
+sc.addEventListener('mouseleave',()=>scratching=false);
+sc.addEventListener('mousemove',scratch);
+sc.addEventListener('touchstart',(e)=>{scratching=true;scratch(e);});
+sc.addEventListener('touchend',()=>scratching=false);
+sc.addEventListener('touchmove',(e)=>{e.preventDefault();scratch(e);},{passive:false});
+
+/* confetti */
+const cvs=document.getElementById('confetti');
+const cx=cvs.getContext('2d');
+function resize(){cvs.width=innerWidth;cvs.height=innerHeight;}
+resize();addEventListener('resize',resize);
+let parts=[];
+const colors=['#ff7eb3','#e05a8a','#e5c6ff','#ffcf6b','#ffb6d5','#b57edc'];
+function fireConfetti(n){
+  for(let i=0;i<n;i++){
+    parts.push({
+      x:innerWidth/2,y:innerHeight/2,
+      vx:(Math.random()-.5)*12,vy:(Math.random()-.5)*12-4,
+      size:6+Math.random()*7,color:colors[Math.floor(Math.random()*colors.length)],
+      life:100+Math.random()*40,rot:Math.random()*6
+    });
+  }
+}
+function loop(){
+  cx.clearRect(0,0,cvs.width,cvs.height);
+  parts.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;p.vy+=.25;p.life--;p.rot+=.15;
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);
+    cx.fillStyle=p.color;cx.fillRect(-p.size/2,-p.size/2,p.size,p.size*.6);
+    cx.restore();
+  });
+  parts=parts.filter(p=>p.life>0&&p.y<cvs.height+40);
+  requestAnimationFrame(loop);
+}
+loop();
+window.addEventListener('load',()=>setTimeout(()=>fireConfetti(120),700));
+</script>
+</body>
+</html>
